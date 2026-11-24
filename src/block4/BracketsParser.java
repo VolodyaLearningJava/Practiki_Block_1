@@ -13,7 +13,7 @@ public class BracketsParser {
         else
             System.out.println("Неправильно");
     }
-    private static boolean parseBracketsString(String st) {
+    public static boolean parseBracketsString(String st) {
         Stack<Character> openBracketsStack = new Stack<>();
 
         for (int i=0; i < st.length(); i++) {
