@@ -1,4 +1,4 @@
-package block2;
+package common;
 
 public class Student implements Comparable<Student> {
     private int id=0, course=2, points=0;
@@ -37,10 +37,10 @@ public class Student implements Comparable<Student> {
     public void setSpeciality(String speciality) { this.speciality = speciality;}
 
     @Override
-    public int compareTo(Student o) {
-        if (this.id < o.getId())
+    public int compareTo(Student stud) {
+        if (this.id < stud.getId())
             return -1;
-        if (this.id > o.getId())
+        if (this.id > stud.getId())
             return 1;
         return 0;
     }

@@ -4,9 +4,12 @@ import java.util.HashMap;
 
 public class Pr19 {
     public static void main(String[] args) {
-        innChecker checker = new innChecker();
-        checker.checkInn("11111");
+        //innChecker checker = new innChecker();
+        //checker.checkInn("11111");
     }
+
+
+
 
     private static class innChecker {
         HashMap<String, Boolean> innMap = new HashMap<>();

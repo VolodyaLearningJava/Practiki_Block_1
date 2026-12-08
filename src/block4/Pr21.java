@@ -64,7 +64,10 @@ public class Pr21 {
         public CalcOperation parseOperation(char op) {
             try {
 
-            } catch ()
+            } catch (Exception e) {
+
+            }
+            return null;
         }
     }
 }

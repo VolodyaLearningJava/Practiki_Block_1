@@ -1,6 +1,6 @@
 package block3;
 
-import block2.Student;
+import common.Student;
 import myCustomAlgorithms.SortingAlgorithms;
 
 import java.util.ArrayList;
