@@ -1,14 +1,28 @@
 package block4;
 
+import common.Student;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Scanner;
 
 public class Pr19 {
+    //private static LabClass lab = new LabClass();
     public static void main(String[] args) {
         //innChecker checker = new innChecker();
         //checker.checkInn("11111");
+
+        Scanner scanner = new Scanner(System.in);
+
+        LabClass lab = new LabClass();
+        lab.initDict();
+        try {
+            System.out.println(lab.getStudentByFIO("Ф_Антон_О").getPoints());
+        }
+        catch (LabClass.StudentNotFoundException e) {
+            System.out.println("Not found");
+        }
     }
-
-
 
 
     private static class innChecker {
