@@ -72,7 +72,7 @@ public class Pr18 {
         }
     }
     public static class ThrowsDemo {
-        public void getDetails(String key) {
+        public void getDetails(String key) throws NullPointerException {
             if(key == null) {
                 try {
                     throw new NullPointerException(); // спросить

@@ -1,9 +1,23 @@
 package block5;
 
+import block5.Calculator.*;
+
+import java.util.Scanner;
+
 public class Pr23 {
     public static void main(String[] args) {
-        Calculator<Integer> calculator = new Calculator<>();
-
+        Scanner scanner = new Scanner(System.in);
+        double x = scanner.nextDouble();
+        Expression expr = new Subtract(
+                new Multiply(new Variable("x"),
+                        new Variable("x")),
+                new Subtract(
+                        new Multiply(new Const(2),
+                                new Variable("x")),
+                        new Const(1)
+                )
+        );
+        System.out.println(expr.evaluate(x));
     }
 
     public class MyQueue<T> {

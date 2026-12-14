@@ -2,7 +2,7 @@ package block5;
 
 import block4.BracketsParser;
 
-public class Calculator<T extends Number> {
+public class CalcClass<T extends Number> {
     public T calculate(String st, T x) {
         if (!BracketsParser.parseBracketsString(st)) {
             System.out.println("Incorrect brackets");
