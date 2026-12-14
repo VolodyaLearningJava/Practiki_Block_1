@@ -1,13 +1,12 @@
 package block5.Calculator;
 
 public class Divide extends BinatyOperation {
-    public Divide(Expression left, Expression right) { super(left, right); }
+    public Divide(TripleExpression left, TripleExpression right) { super(left, right); }
 
     @Override
-    protected double apply(double a, double b) {
-        if (b == 0) {
-            throw new ArithmeticException("division by zero");
-        }
+    protected double apply(double a, double b) throws EvaluationException {
+        if (b == 0) throw new DivisionByZeroException();
+        if (a == Double.MIN_VALUE && b == -1) throw new OverflowException("overflow");
         return a / b;
     }
 }

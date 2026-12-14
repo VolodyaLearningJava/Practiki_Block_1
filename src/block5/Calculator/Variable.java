@@ -1,6 +1,6 @@
 package block5.Calculator;
 
-public class Variable implements Expression {
+public class Variable implements TripleExpression {
     private final String name;
 
     public Variable(String name) {
@@ -8,7 +8,12 @@ public class Variable implements Expression {
     }
 
     @Override
-    public double evaluate(double x) {
-        return x;
+    public double evaluate(double x, double y, double z) throws EvaluationException {
+        switch (name) {
+            case "x": return x;
+            case "y": return y;
+            case "z": return z;
+            default: throw new AssertionError("неизвестная переменная: " + name);
+        }
     }
 }

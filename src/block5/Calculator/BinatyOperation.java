@@ -1,18 +1,18 @@
 package block5.Calculator;
 
-public abstract class BinatyOperation implements Expression {
-    protected final Expression left;
-    protected final Expression right;
+public abstract class BinatyOperation implements TripleExpression {
+    protected final TripleExpression left;
+    protected final TripleExpression right;
 
-    protected BinatyOperation(Expression left, Expression right) {
+    protected BinatyOperation(TripleExpression left, TripleExpression right) {
         this.left = left;
         this.right = right;
     }
 
-    protected abstract double apply(double a, double b);
+    protected abstract double apply(double a, double b) throws EvaluationException;
 
     @Override
-    public double evaluate(double x) {
-        return apply(left.evaluate(x), right.evaluate(x));
+    public double evaluate(double x, double y, double z) throws EvaluationException {
+        return apply(left.evaluate(x, y, z), right.evaluate(x, y, z));
     }
 }

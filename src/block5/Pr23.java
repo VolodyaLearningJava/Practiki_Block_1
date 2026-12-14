@@ -6,7 +6,8 @@ import java.util.Scanner;
 
 public class Pr23 {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        // Переделал, поэтому больше не работает, можно посмотреть прошлый коммит
+        /*Scanner scanner = new Scanner(System.in);
         double x = scanner.nextDouble();
         Expression expr = new Subtract(
                 new Multiply(new Variable("x"),
@@ -17,7 +18,22 @@ public class Pr23 {
                         new Const(1)
                 )
         );
-        System.out.println(expr.evaluate(x));
+        System.out.println(expr.evaluate(x));*/
+        try {
+            TripleExpression expression = new ExpressionParser()
+                    .parse("1000000 * x * x * x * x * x / (x - 1)");
+            System.out.println("x\tf");
+            for (int x = 1; x <= 10; x++) {
+                try {
+                    System.out.println(x + "\t" + expression.evaluate(x, 0, 0));
+                } catch (EvaluationException e) {
+                    System.out.println(x + "\t" + e.getMessage());
+                }
+            }
+        } catch (ParsingException e) {
+            System.out.println("Ошибка парсера: " + e.getMessage());
+        }
+        // Вывод немного отличается от ожидаемого, так как выполняющий сделал double вместо int
     }
 
     public class MyQueue<T> {
